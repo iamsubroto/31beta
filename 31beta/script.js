@@ -746,6 +746,10 @@
       es: "Revisa tus datos e inténtalo de nuevo, por favor.",
       en: "Please check your details and try again.",
     },
+    "dist.phoneError": {
+      es: "Número de WhatsApp inválido para el país seleccionado.",
+      en: "Invalid WhatsApp number for the selected country.",
+    },
     "dist.formBtn": {
       es: "Quiero distribuir la marca",
       en: "I want to distribute the brand",
@@ -1115,17 +1119,50 @@
   }
 
   /* ==========================================================================
-     Distributor Lead Form (standard POST to Vioniko autoresponder, matching 30beta)
+     Distributor Lead Form (standard POST to Vioniko autoresponder, matching 29beta/30beta)
      ========================================================================== */
   function initDistributorForm() {
     const form = document.getElementById("distributor-form");
     const errorEl = document.getElementById("distributor-form-error");
+    const phoneErrorEl = document.getElementById("phone-error");
     const submitBtn = document.getElementById("distributor-form-submit");
     const nombreInput = document.getElementById("nombre");
     const whatsappInput = document.getElementById("whatsapp");
     const emailInput = document.getElementById("email");
 
     if (!form) return;
+
+    let iti = null;
+    if (whatsappInput && typeof window.intlTelInput === "function") {
+      iti = window.intlTelInput(whatsappInput, {
+        initialCountry: "auto",
+        preferredCountries: ["mx", "bo", "us", "bd"],
+        geoIpLookup: function (callback) {
+          fetch("https://ipinfo.io/json")
+            .then(function (response) {
+              return response.json();
+            })
+            .then(function (data) {
+              callback((data && data.country) || "us");
+            })
+            .catch(function () {
+              callback("us");
+            });
+        },
+        utilsScript:
+          "https://cdn.jsdelivr.net/npm/intl-tel-input@18.1.1/build/js/utils.js",
+      });
+    }
+
+    function resetPhoneError() {
+      if (whatsappInput) whatsappInput.classList.remove("is-invalid");
+      if (phoneErrorEl) phoneErrorEl.hidden = true;
+    }
+
+    if (whatsappInput) {
+      whatsappInput.addEventListener("input", resetPhoneError);
+      whatsappInput.addEventListener("countrychange", resetPhoneError);
+    }
 
     function setFormState(next) {
       state.formStatus = next;
@@ -1135,16 +1172,37 @@
     }
 
     form.addEventListener("submit", function (e) {
+      resetPhoneError();
+
       const n = (nombreInput ? nombreInput.value : "").trim();
       const w = (whatsappInput ? whatsappInput.value : "").trim();
       const m = (emailInput ? emailInput.value : "").trim();
 
-      if (!n || !w || !m) {
+      if (!n || !m || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)) {
         e.preventDefault();
         setFormState("error");
         return;
       }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)) {
+
+      if (iti) {
+        const fullNumber = iti.getNumber();
+        const isValid = window.intlTelInputUtils
+          ? iti.isValidNumber()
+          : Boolean(w);
+        if (!w || !isValid) {
+          e.preventDefault();
+          setFormState("idle");
+          if (whatsappInput) {
+            whatsappInput.classList.add("is-invalid");
+            whatsappInput.focus();
+          }
+          if (phoneErrorEl) phoneErrorEl.hidden = false;
+          return;
+        }
+        if (fullNumber && whatsappInput) {
+          whatsappInput.value = fullNumber;
+        }
+      } else if (!w) {
         e.preventDefault();
         setFormState("error");
         return;

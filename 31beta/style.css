@@ -1951,6 +1951,79 @@ input[type="submit"] {
   box-shadow: 0 0 0 2px var(--primary);
 }
 
+.dist-form__input.is-invalid {
+  border-color: var(--destructive);
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--destructive) 30%, transparent);
+}
+
+.dist-form__phone-error {
+  display: block;
+  margin-top: var(--space-1-5);
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+  color: var(--destructive);
+  text-align: left;
+}
+
+/* WhatsApp field — intl-tel-input (country code + number validation) */
+.dist-form .iti {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin-top: var(--space-1);
+  color: var(--foreground);
+  text-align: left;
+}
+
+.dist-form .iti .dist-form__input {
+  margin-top: 0;
+}
+
+.dist-form .iti--allow-dropdown .dist-form__input {
+  padding-left: 52px;
+}
+
+.dist-form .iti__selected-flag {
+  border-top-left-radius: var(--radius-lg);
+  border-bottom-left-radius: var(--radius-lg);
+  padding-left: 12px;
+}
+
+.dist-form .iti__country-list {
+  z-index: 20;
+  width: min(var(--container-md), calc(100vw - 2.5rem));
+  max-width: none;
+  max-height: 220px;
+  white-space: nowrap;
+  overflow-x: hidden;
+  overflow-y: auto;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border);
+  background-color: var(--card);
+  color: var(--foreground);
+  box-shadow: var(--shadow-lg);
+  text-align: left;
+}
+
+.dist-form .iti__country {
+  padding: 8px 12px;
+  font-size: 0.9375rem;
+}
+
+.dist-form .iti__country-name,
+.dist-form .iti__dial-code {
+  display: inline;
+}
+
+.dist-form .iti__country-name {
+  color: var(--foreground);
+}
+
+.dist-form .iti__dial-code {
+  color: var(--muted-foreground);
+}
+
 .dist-form__error {
   text-align: center;
   font-size: 0.875rem;

@@ -84,7 +84,11 @@ $currentYear = date('Y');
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Montserrat:wght@400;600;700&display=swap"
     />
-    <link rel="stylesheet" href="style.css?v=1.0.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/intl-tel-input@18.1.1/build/css/intlTelInput.min.css"
+    />
+    <link rel="stylesheet" href="style.css?v=1.0.1" />
   </head>
   <body
     data-whatsapp="<?= htmlspecialchars($whatsapp, ENT_QUOTES, 'UTF-8') ?>"
@@ -1715,17 +1719,25 @@ $currentYear = date('Y');
               />
             </div>
 
-            <div>
+            <div id="whatsapp_field_div">
               <label for="whatsapp" class="dist-form__label">WhatsApp</label>
               <input
                 id="whatsapp"
-                name="whatsapp"
+                name="telefono_casa"
                 type="tel"
                 required
                 maxlength="30"
-                placeholder="+52 000 000 0000"
+                autocomplete="off"
                 class="dist-form__input"
               />
+              <small
+                id="phone-error"
+                class="dist-form__phone-error"
+                hidden
+                data-i18n="dist.phoneError"
+              >
+                Número de WhatsApp inválido para el país seleccionado.
+              </small>
             </div>
 
             <div>
@@ -1841,6 +1853,7 @@ $currentYear = date('Y');
       </footer>
     </div>
 
-    <script src="script.js?v=1.0.1"></script>
+    <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@18.1.1/build/js/intlTelInput.min.js"></script>
+    <script src="script.js?v=1.0.2"></script>
   </body>
 </html>
