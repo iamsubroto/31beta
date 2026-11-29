@@ -40,7 +40,12 @@ if (isset($_GET['mode']) && $_GET['mode'] === 'edit') {
 $template = 196;
 include_once('../../subdominio_ini.php');
 $userIdBySubdomain = $rowUSU["clave"] ?? '';
-$pagina_corporativa = $rowUSU["pagina_corporativa"] ?? '#';
+$pagina_corporativa = !empty(trim((string) ($rowUSU["pagina_corporativa"] ?? '')))
+    ? trim((string) $rowUSU["pagina_corporativa"])
+    : '#';
+$pagina_corporativa2 = !empty(trim((string) ($rowUSU["pagina_corporativa2"] ?? '')))
+    ? trim((string) $rowUSU["pagina_corporativa2"])
+    : '#';
 $whatsappRaw = $rowUSU["whatsapp"] ?? '';
 $whatsapp = preg_replace('/\D+/', '', (string) $whatsappRaw);
 if ($whatsapp === '') {
@@ -285,11 +290,10 @@ $currentYear = date('Y');
 
           <div class="hero-ctas">
             <a
-              href="https://wa.me/<?= htmlspecialchars($whatsapp, ENT_QUOTES, 'UTF-8') ?>?text=%C2%A1Hola!%20Me%20interesa%20el%20Original%20Mushroom%20Coffee%20GE%20%E2%98%95%F0%9F%8D%84"
+              href="<?= htmlspecialchars($pagina_corporativa, ENT_QUOTES, 'UTF-8') ?>"
               target="_blank"
               rel="noreferrer"
               class="btn-pill btn-pill--primary btn-pill--lg"
-              data-wa-key="general"
             >
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-6" aria-hidden="true">
                 <path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"></path>
@@ -297,11 +301,10 @@ $currentYear = date('Y');
               <span data-i18n="home.ctaOrder">Pedir por WhatsApp</span>
             </a>
             <a
-              href="https://wa.me/<?= htmlspecialchars($whatsapp, ENT_QUOTES, 'UTF-8') ?>?text=Hola%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20el%20caf%C3%A9%20con%20ganoderma"
+              href="<?= htmlspecialchars($pagina_corporativa2, ENT_QUOTES, 'UTF-8') ?>"
               target="_blank"
               rel="noreferrer"
               class="btn-pill btn-pill--outline-light btn-pill--lg"
-              data-wa-key="moreInfo"
               data-i18n="home.ctaInfo"
             >
               Quiero más información
@@ -500,11 +503,10 @@ $currentYear = date('Y');
                 </div>
 
                 <a
-                  href="https://wa.me/<?= htmlspecialchars($whatsapp, ENT_QUOTES, 'UTF-8') ?>?text=%C2%A1Hola!%20Quiero%20el%20GanoCaf%C3%A9%20Classic%20%E2%98%95%F0%9F%8D%84%20(Suscr%C3%ADbete%20y%20ahorra%3A%20%2425.00%20usd)"
+                  href="<?= htmlspecialchars($pagina_corporativa, ENT_QUOTES, 'UTF-8') ?>"
                   target="_blank"
                   rel="noreferrer"
                   class="btn-pill btn-pill--primary btn-pill--md product-card__cta"
-                  data-product-cta
                 >
                   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-5" aria-hidden="true">
                     <path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"></path>
@@ -593,11 +595,10 @@ $currentYear = date('Y');
                 </div>
 
                 <a
-                  href="https://wa.me/<?= htmlspecialchars($whatsapp, ENT_QUOTES, 'UTF-8') ?>?text=%C2%A1Hola!%20Quiero%20el%20GanoCaf%C3%A9%203%20en%201%20%E2%98%95%F0%9F%8D%84%20(Suscr%C3%ADbete%20y%20ahorra%3A%20%2425.00%20usd)"
+                  href="<?= htmlspecialchars($pagina_corporativa, ENT_QUOTES, 'UTF-8') ?>"
                   target="_blank"
                   rel="noreferrer"
                   class="btn-pill btn-pill--primary btn-pill--md product-card__cta"
-                  data-product-cta
                 >
                   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-5" aria-hidden="true">
                     <path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"></path>
@@ -686,11 +687,10 @@ $currentYear = date('Y');
                 </div>
 
                 <a
-                  href="https://wa.me/<?= htmlspecialchars($whatsapp, ENT_QUOTES, 'UTF-8') ?>?text=%C2%A1Hola!%20Quiero%20el%20GanoCaf%C3%A9%20Schokolade%20%E2%98%95%F0%9F%8D%84%20(Suscr%C3%ADbete%20y%20ahorra%3A%20%2426.00%20usd)"
+                  href="<?= htmlspecialchars($pagina_corporativa, ENT_QUOTES, 'UTF-8') ?>"
                   target="_blank"
                   rel="noreferrer"
                   class="btn-pill btn-pill--primary btn-pill--md product-card__cta"
-                  data-product-cta
                 >
                   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-5" aria-hidden="true">
                     <path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"></path>
@@ -878,11 +878,10 @@ $currentYear = date('Y');
           Escríbenos y te ayudamos con tu pedido.
         </p>
         <a
-          href="https://wa.me/<?= htmlspecialchars($whatsapp, ENT_QUOTES, 'UTF-8') ?>?text=%C2%A1Hola!%20Me%20interesa%20el%20Original%20Mushroom%20Coffee%20GE%20%E2%98%95%F0%9F%8D%84"
+          href="<?= htmlspecialchars($pagina_corporativa, ENT_QUOTES, 'UTF-8') ?>"
           target="_blank"
           rel="noreferrer"
           class="btn-pill btn-pill--primary btn-pill--lg ready-cta__btn"
-          data-wa-key="general"
         >
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-6" aria-hidden="true">
             <path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"></path>
@@ -1796,11 +1795,10 @@ $currentYear = date('Y');
 
           <div class="paths-grid">
             <a
-              href="https://wa.me/<?= htmlspecialchars($whatsapp, ENT_QUOTES, 'UTF-8') ?>?text=Hola%2C%20quiero%20probar%20el%20caf%C3%A9%20con%20ganoderma.%20Ay%C3%BAdame%20a%20elegir%20el%20producto%20y%20hacer%20mi%20pedido."
+              href="<?= htmlspecialchars($pagina_corporativa, ENT_QUOTES, 'UTF-8') ?>"
               target="_blank"
               rel="noreferrer"
               class="path-card path-card--try"
-              data-wa-key="tryCoffee"
             >
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="icon-10 text-primary" aria-hidden="true">
                 <path d="M10 2v2"></path>
@@ -1815,11 +1813,10 @@ $currentYear = date('Y');
             </a>
 
             <a
-              href="https://wa.me/<?= htmlspecialchars($whatsapp, ENT_QUOTES, 'UTF-8') ?>?text=Hola%2C%20quiero%20empezar%20mi%20negocio%20distribuyendo%20la%20marca.%20Ay%C3%BAdame%20a%20elegir%20el%20paquete%20adecuado."
+              href="<?= htmlspecialchars($pagina_corporativa2, ENT_QUOTES, 'UTF-8') ?>"
               target="_blank"
               rel="noreferrer"
               class="path-card path-card--start"
-              data-wa-key="startBusiness"
             >
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="icon-10" aria-hidden="true">
                 <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path>
